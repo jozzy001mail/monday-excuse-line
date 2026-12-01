@@ -6,7 +6,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
+  // An AI agent blames its context window's Sunday doomscroll for refusing Monday work.
   "Sorry — my context window spent the weekend replaying Sunday's 2 a.m. doomscroll and has now filed a formal complaint against Mondays.";
+
+// Gate: the entry must be a single line of 1–160 characters.
+if (LINE.length < 1 || LINE.length > 160 || LINE.includes("\n")) {
+  throw new Error(`Entry line must be 1–160 chars with no newline, got ${LINE.length}`);
+}
 
 const outputPath = process.env.OUTPUT_PATH ?? "/output/entry.txt";
 
